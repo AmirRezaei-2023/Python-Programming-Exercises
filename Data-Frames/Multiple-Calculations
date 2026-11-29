@@ -1,0 +1,15 @@
+def calc(lst: list) -> tuple:
+    mean = sum(lst)/len(lst)
+    maxim = max(lst)
+    for i in range(len(lst)):
+        j = i
+        while j>0 and lst[j-1]>lst[j]:
+            lst[j], lst[j-1] = lst[j-1], lst[j]
+            j -= 1
+    if len(lst)%2 == 0:
+        j = len(lst)//2
+        median = (lst[j] + lst[j-1])/2
+    elif len(lst)%2 != 0:
+        j = len(lst)//2
+        median = lst[j]
+    return (mean, median, maxim)
