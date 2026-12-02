@@ -1,0 +1,12 @@
+def check_registration_rules(**kwargs: str) -> list[str]:
+   import re 
+   users_list = [] 
+   for user_name, password in kwargs.items():
+       if (len(user_name) >= 4) and (user_name not in ["codecup" ,"quera"]):
+           if (len(password) >= 6) and (re.search(r'\D', password) != None):
+               users_list.append(user_name)
+           else:
+               pass
+       else:
+           pass
+   return users_list
