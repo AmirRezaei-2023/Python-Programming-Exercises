@@ -1,0 +1,6 @@
+def calculate_sums(path: str) -> None:
+    with open(path, 'r') as f:
+        with open('result.csv', 'w') as g:
+            for line in f:
+                numbers = list(map(lambda x: int(x.strip()), line.split(',')))
+                g.write(f'{line.strip()}, {sum(numbers)}\n')
