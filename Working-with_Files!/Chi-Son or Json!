@@ -1,0 +1,20 @@
+import re
+import json
+
+n = int(input())
+results = dict()
+
+for i in range(n):
+    new_input = input()
+    if "print" in new_input:
+        new_input = new_input.split()
+        var = new_input[1].split("[")[0]
+        key = new_input[1].split("[")[1].rstrip("]")
+        convert_key = lambda x: x.strip("'\"") if x.startswith(('"', "'")) else int(x)
+        key = convert_key(key)
+        final_result = results[var][key]
+        print(final_result)
+    else:
+        new_input = new_input.split(" := ")
+        convert_json_string = lambda x: json.loads(x) if x.startswith (("[", "{")) else x
+        results[new_input[0]] = convert_json_string(new_input[1])
