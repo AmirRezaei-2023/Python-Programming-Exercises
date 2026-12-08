@@ -1,0 +1,10 @@
+import os
+
+def explore(extension: str, directory_path: str) -> dict[str, int]:
+    output_dict = dict()
+    extension = "." + extension.lower()
+    for root, dirs, files in os.walk(directory_path):
+        filtered_files = list(filter(lambda x: x.lower().endswith(extension), files))
+        if filtered_files:
+            output_dict[root] = len(filtered_files)
+    return output_dict
