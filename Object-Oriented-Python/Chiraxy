@@ -1,0 +1,17 @@
+class ExceptionProxy(Exception):
+    def __init__(self, message, function):
+        self.message = message
+        self.function = function
+
+
+def transform_exceptions(func_ls: list) -> list[ExceptionProxy]:
+    info = list()
+    for func in func_ls:
+        try:
+            func()
+        except Exception as err:
+            msg = str(err)
+        else:
+            msg = "ok!"
+        info.append(ExceptionProxy(msg, func))
+    return info
