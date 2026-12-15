@@ -1,0 +1,37 @@
+class Person():
+    instances = list()
+
+    def __init__(self, name: str, age: int):
+        self.name = name
+        self.age = age
+        self.level = 1
+        self.job = ""
+        self.work_place = None
+        Person.instances.append(self)
+
+    def do_level(self, income):
+        refine_income = income * (self.level * self.work_place.level) ** 0.5
+        return refine_income
+    
+    def calc_income(self):
+        pass
+
+    def calc_life_cost(self):
+        pass
+
+    def calc(self):
+        net = self.do_level(self.calc_income()) - self.calc_life_cost()
+        return net
+
+    @staticmethod
+    def calc_all():
+        total_net = 0
+        for i in Person.instances:
+            total_net += i.calc()
+        return total_net
+
+    def get_job(self):
+        return self.job
+
+    def upgrade(self):
+        self.level += 1
