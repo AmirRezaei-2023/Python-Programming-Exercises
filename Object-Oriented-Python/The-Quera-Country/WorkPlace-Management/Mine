@@ -1,0 +1,14 @@
+from work_place import WorkPlace, Consts
+import math
+
+class Mine(WorkPlace):
+    def __init__(self, name:str):
+        super().__init__(name)
+        self.expertise = "mine"
+
+    def calc_capacity(self):
+        self.capacity = ((self.level)**2)
+
+    def calc_costs(self):
+        costs = (Consts.LEVEL_MUL*self.level)+Consts.BASE_PLACE_COST
+        return costs
